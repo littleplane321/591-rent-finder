@@ -1,0 +1,61 @@
+search:
+  min_price: 20000
+  max_price: 30000
+  price_watch_buffer: 2000
+  layout: 2
+  kind: 1
+  max_pages_per_region: 5
+  request_delay_sec:
+    - 1.5
+    - 3.5
+
+regions:
+  - region_id: 1
+    name: "台北市"
+    sections: []
+  - region_id: 3
+    name: "新北市"
+    sections: [26, 27, 28, 34, 37, 38, 39, 43, 44, 47]
+    allowed_districts:
+      - "板橋區"
+      - "汐止區"
+      - "深坑區"
+      - "新店區"
+      - "永和區"
+      - "中和區"
+      - "土城區"
+      - "三重區"
+      - "新莊區"
+      - "蘆洲區"
+
+filters:
+  exclude_rooftop: true
+  exclude_keywords:
+    - "頂加"
+    - "頂樓加蓋"
+    - "加蓋"
+    - "地下室"
+    - "B1"
+
+# 可於 .env 透過 COMMUTE_DESTINATION_NAME / LAT / LNG 覆寫個人通勤目的地
+commute:
+  destination_name: "台北車站"
+  destination_lat: 25.0478
+  destination_lng: 121.5170
+  departure_hour: 7
+  departure_minute: 0
+  max_minutes: 50
+  max_straight_line_km: 22.0
+  cache_ttl_days: 30
+  max_daily_api_calls: 285
+  allowed_travel_modes: []
+
+# 可於 .env 透過 PRIORITY_DISTRICTS 覆寫優先關注行政區
+notification:
+  send_when_empty: false
+  send_on_error: true
+  prefer_elevator: true
+  min_elevator_floors: 6
+  priority_districts: []
+  report_name: "2房整層"
+  preview_filename: "last_report.html"
